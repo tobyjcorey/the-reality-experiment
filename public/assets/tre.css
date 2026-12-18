@@ -277,11 +277,14 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 /* explorations index */
 .pieces{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .piece{display:grid;grid-template-columns:1fr;gap:9px;padding-block:clamp(26px,3.4vw,34px);
-       border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+       border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+       transition:background .15s}
 @media (min-width:760px){
   .piece{grid-template-columns:104px minmax(0,1fr);gap:30px;align-items:baseline}
 }
-.piece:hover h2{color:var(--moss)}
+.piece:hover,.piece:focus-visible{background:var(--moss-soft)}
+.piece:focus-visible{outline:2px solid var(--moss);outline-offset:-2px}
+.piece:hover h2,.piece:focus-visible h2{color:var(--moss)}
 .piece h2{font-size:clamp(26px,3.8vw,38px);transition:color .15s}
 .piece p{font-size:16.5px;line-height:1.68;color:var(--soft);margin-top:8px}
 .soon{color:var(--mute);font-size:15.5px;line-height:1.7;padding-block:clamp(26px,3.4vw,34px);
