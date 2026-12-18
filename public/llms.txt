@@ -13,6 +13,13 @@ The Reality Experiment is a program of United Services Agency, a Santa Cruz 501(
 - **Week 10 — Public accounting.** What did we attempt, what became real, what happened outside this room, what evidence exists, what failed, what surprised us.
 - **After — Compound.** Every attempt leaves its question, method, findings and failures in a shared library the next group can pick up.
 
+## Explorations
+
+Long-form pieces on assumptions we inherited and never checked. Index: https://therealityexperiment.org/explorations/
+
+- **001 — The Distributed Economy** (Toby Corey, December 2026). https://therealityexperiment.org/explorations/the-distributed-economy
+  Most arguments about capitalism are about dividing wealth after it exists. This asks what happens if you distribute the capacity to create it instead, now that the productive capacity which used to require capital fits inside one person's reach. Proposes an entrepreneurial income exemption on the first $50,000 of qualifying earnings, portable and contributory healthcare, Social Security and retirement, and open competition in how customers discover independent businesses. Argues that AI could democratize the ability to build a business while concentrating the ability to find customers. Includes a research companion with sensitivity tables, illustrative scenarios labelled as such, and linked primary sources including studies that cut against the argument.
+
 ## Who it is for
 
 Any discipline, any year. Engineers, poets, scientists, misfits and the wonderfully undecided. No code required, no business idea required. Roughly five hours a week including the weekly gathering.
