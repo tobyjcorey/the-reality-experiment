@@ -52,8 +52,21 @@
       <a href="/#story">Our story</a>
       <a href="/#join">Get involved</a>
     </div>
-    <button class="tog" id="tog" type="button">Dark</button>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menupanel" aria-label="Open menu">
+        <svg class="bars" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        <svg class="x" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <button class="tog" id="tog" type="button">Dark</button>
   </div>
+    <div class="menupanel" id="menupanel">
+      <div class="wrap">
+      <a href="/#experiment">The experiment</a>
+      <a href="/explorations/">Explorations</a>
+      <a href="/#humans">The humans</a>
+      <a href="/#story">Our story</a>
+      <a href="/#join">Get involved</a>
+    </div>
+    </div>
 </nav>
 
 <main class="paper" id="top">
@@ -562,6 +575,23 @@
     try { localStorage.setItem('tre-theme', next); } catch(e){}
     label();
   });
+})();
+
+(function(){
+  var btn = document.getElementById('menubtn'), panel = document.getElementById('menupanel');
+  if (!btn || !panel) return;
+  function set(open){
+    panel.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function(){ set(btn.getAttribute('aria-expanded') !== 'true'); });
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true'){ set(false); btn.focus(); }
+  });
+  // a resize past the breakpoint must not leave the panel stranded open
+  window.addEventListener('resize', function(){ if (window.innerWidth >= 860) set(false); });
 })();
 </script>
 
