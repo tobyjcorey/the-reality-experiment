@@ -289,3 +289,28 @@ td.num,th.num{font-variant-numeric:tabular-nums}
 
 .paper .lede,.paper .body p.lede{font-size:clamp(17px,2.2vw,21px);line-height:1.58;
   color:var(--soft)}
+
+/* ─── mobile menu ───────────────────────────────────────────────
+   .navlinks is display:none below 860px. Fine while the site was one
+   page and every item was an anchor you could scroll to; not fine once
+   there is a second page. This is the small-screen route to it. */
+.menubtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:34px;
+  background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;
+  cursor:pointer;flex:none;padding:0}
+.menubtn:hover{color:var(--ink);border-color:var(--mute)}
+.menubtn svg{display:block}
+.menubtn .x{display:none}
+.menubtn[aria-expanded="true"]{color:var(--ink);border-color:var(--mute)}
+.menubtn[aria-expanded="true"] .bars{display:none}
+.menubtn[aria-expanded="true"] .x{display:block}
+@media (min-width:860px){ .menubtn{display:none} }
+
+.menupanel{display:none;border-top:1px solid var(--line-2);background:var(--paper)}
+.menupanel.open{display:block}
+@media (min-width:860px){ .menupanel{display:none !important} }
+.menupanel a{display:block;padding:16px 0;color:var(--soft);text-decoration:none;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  border-bottom:1px solid var(--line-2)}
+.menupanel a:last-child{border-bottom:0}
+.menupanel a:hover,.menupanel a:focus-visible{color:var(--moss)}
+.menubtn:focus-visible,.menupanel a:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
